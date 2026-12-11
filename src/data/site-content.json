@@ -1,0 +1,36 @@
+{
+  "site": {
+    "name": "DITHERA",
+    "base_url": "https://dithera.knctt.com/",
+    "ascii_art": "8888888b. 8888888 88888888888 888    888 8888888888 8888888b.         d8888 \n888  \"Y88b  888       888     888    888 888        888   Y88b       d88888 \n888    888  888       888     888    888 888        888    888      d88P888 \n888    888  888       888     8888888888 8888888    888   d88P     d88P 888 \n888    888  888       888     888    888 888        8888888P\"     d88P  888 \n888    888  888       888     888    888 888        888 T88b     d88P   888 \n888  .d88P  888       888     888    888 888        888  T88b   d8888888888 \n8888888P\" 8888888     888     888    888 8888888888 888   T88b d88P     888 ",
+    "footer": {
+      "prompt": ">",
+      "links": {
+        "privacy_policy_url": "https://www.knctt.com/privacy-policy/",
+        "contact_url": "https://www.knctt.com/contactform/",
+        "disclaimer_url": "https://www.knctt.com/disclaimer/"
+      }
+    },
+    "og_image_file": "og-default.png"
+  },
+  "languages": {
+    "ja": {
+      "html_lang": "ja",
+      "current_language_label": "Japanese",
+      "footer_privacy_policy_label": "個人情報規約",
+      "footer_contact_label": "問い合わせ",
+      "footer_disclaimer_label": "免責事項",
+      "index_page_title_template": "DITHERA",
+      "index_meta_description": "DITHERAは、訪れるたびにディザリング・紙地・墨色が組み替わるサーフェス＆テクスチャ実験室です。11種のディザ方式、画像処理、組み合わせ調整、AI向けプロンプト出力を備えています。"
+    },
+    "en": {
+      "html_lang": "en",
+      "current_language_label": "English",
+      "footer_privacy_policy_label": "Privacy Policy",
+      "footer_contact_label": "Contact",
+      "footer_disclaimer_label": "Disclaimer",
+      "index_page_title_template": "DITHERA",
+      "index_meta_description": "DITHERA is an ephemeral dithering and surface texture studio whose algorithm, paper, and ink reshuffle on every visit, with image dithering, layer mixing, and one-click AI prompt export."
+    }
+  }
+}

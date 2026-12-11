@@ -1,0 +1,36 @@
+---
+import { languageConfig, siteContent } from "../lib/site-content";
+import type { Lang } from "../lib/types";
+
+interface Props {
+  lang: Lang;
+  homeHref: string;
+  japanesePageUrl: string;
+  englishPageUrl: string;
+}
+
+const { lang, homeHref, japanesePageUrl, englishPageUrl } = Astro.props;
+const config = languageConfig(lang);
+const japaneseLabel = languageConfig("ja").current_language_label;
+const englishLabel = languageConfig("en").current_language_label;
+---
+
+<header class="terminal-titlebar">
+  <a class="terminal-logo" href={homeHref} aria-label={siteContent.site.name}>
+    <span class="terminal-logo__text">{siteContent.site.name}</span>
+  </a>
+  <div class="terminal-titlebar__rule" aria-hidden="true"></div>
+  <div class="terminal-language">
+    <button class="terminal-language__button" type="button" aria-expanded="false" data-language-toggle>
+      {config.current_language_label} ▾
+    </button>
+    <div class="terminal-language__menu" data-language-menu hidden>
+      <button type="button" data-language-option="ja" data-language-url={japanesePageUrl} onclick="window.location.href=this.dataset.languageUrl">
+        {japaneseLabel}
+      </button>
+      <button type="button" data-language-option="en" data-language-url={englishPageUrl} onclick="window.location.href=this.dataset.languageUrl">
+        {englishLabel}
+      </button>
+    </div>
+  </div>
+</header>

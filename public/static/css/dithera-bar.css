@@ -1,0 +1,611 @@
+/* DITHERA — Giant Shuffle + Square Prev/Next Specimen Control Deck */
+
+.dithera-deck {
+  --deck-stage-h: 112px;
+  box-sizing: border-box;
+  margin: 32px 0 36px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-elevated);
+  color: var(--text);
+  box-shadow: 4px 4px 0 var(--shadow-color);
+  font-family: inherit;
+}
+
+.dithera-deck *,
+.dithera-deck *::before,
+.dithera-deck *::after {
+  box-sizing: border-box;
+}
+
+.dithera-deck__stage {
+  display: grid;
+  grid-template-columns: var(--deck-stage-h) minmax(0, 1fr) var(--deck-stage-h);
+  grid-template-rows: var(--deck-stage-h);
+}
+
+.dithera-deck__edge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  background: var(--surface-strong);
+  color: var(--text);
+  font: inherit;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
+}
+
+.dithera-deck__edge--prev {
+  border-right: 1.5px solid var(--line);
+}
+
+.dithera-deck__edge--next {
+  border-left: 1.5px solid var(--line);
+}
+
+.dithera-deck__edge:hover:not(:disabled),
+.dithera-deck__edge:focus-visible:not(:disabled) {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  outline: none;
+}
+
+.dithera-deck__edge:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.dithera-deck__shuffle-well {
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  width: 100%;
+  height: 100%;
+  padding: 10px 14px 17px;
+  background: var(--surface);
+  box-shadow: inset 0 2px 6px color-mix(in srgb, var(--line) 16%, transparent);
+}
+
+.dithera-deck__shuffle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 0 20px;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font: inherit;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateY(0);
+  box-shadow:
+    0 7px 0 var(--line),
+    inset 0 2px 0 color-mix(in srgb, var(--accent-contrast) 35%, transparent),
+    inset 0 -2px 0 color-mix(in srgb, var(--line) 22%, transparent);
+  transition:
+    transform 0.06s cubic-bezier(0.2, 0.9, 0.3, 1),
+    box-shadow 0.06s cubic-bezier(0.2, 0.9, 0.3, 1),
+    background-color 0.09s ease,
+    color 0.09s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dithera-deck__shuffle:hover {
+  transform: translateY(3px);
+  background: var(--text);
+  color: var(--bg);
+  box-shadow:
+    0 4px 0 var(--line),
+    inset 0 2px 0 color-mix(in srgb, var(--bg) 28%, transparent);
+}
+
+.dithera-deck__shuffle:hover .dithera-deck__kbd {
+  border-color: color-mix(in srgb, var(--bg) 50%, transparent);
+}
+
+.dithera-deck__shuffle:active,
+.dithera-deck__shuffle.is-pressed {
+  transform: translateY(7px);
+  background: var(--text);
+  color: var(--bg);
+  box-shadow:
+    0 0 0 var(--line),
+    inset 0 2px 5px color-mix(in srgb, var(--bg) 22%, transparent);
+}
+
+.dithera-deck__shuffle:active .dithera-deck__kbd,
+.dithera-deck__shuffle.is-pressed .dithera-deck__kbd {
+  border-color: color-mix(in srgb, var(--bg) 50%, transparent);
+}
+
+.dithera-deck__shuffle-icon {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.dithera-deck__shuffle-label {
+  font-family: "CPUMETA Hibiya Latin", "KH Dot Kodenmachou 16", sans-serif;
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.dithera-deck__kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  border: 1.5px solid color-mix(in srgb, var(--accent-contrast) 50%, transparent);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.dithera-deck__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  border-top: 1.5px solid var(--line);
+  background: var(--surface-tint);
+}
+
+.dithera-deck__identity {
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.dithera-deck__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dithera-deck__name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.dithera-deck__mode {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dithera-deck__mode:empty {
+  display: none;
+}
+
+.dithera-deck__sub {
+  margin: 3px 0 0;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+.dithera-deck__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.dithera-deck__swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-right: 2px;
+}
+
+.dithera-deck__seed {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.dithera-deck__seed:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.dithera-deck__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.dithera-deck__btn:hover:not(:disabled) {
+  background: var(--surface-strong);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dithera-deck__btn--fav {
+  min-width: 36px;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.dithera-deck__btn--fav[aria-pressed="true"] {
+  background: var(--surface-strong);
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.dithera-deck__btn:focus-visible,
+.dithera-deck__shuffle:focus-visible,
+.dithera-deck__seed:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+@media (max-width: 680px) {
+  .dithera-deck {
+    --deck-stage-h: 84px;
+    margin: 24px 0 28px;
+  }
+
+  .dithera-deck__edge {
+    font-size: 16px;
+  }
+
+  .dithera-deck__shuffle-well {
+    padding: 7px 9px 13px;
+  }
+
+  .dithera-deck__shuffle {
+    gap: 8px;
+    padding: 0 12px;
+    font-size: 16px;
+    letter-spacing: 0.08em;
+    box-shadow:
+      0 5px 0 var(--line),
+      inset 0 2px 0 color-mix(in srgb, var(--accent-contrast) 35%, transparent);
+  }
+
+  .dithera-deck__shuffle:hover {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 var(--line);
+  }
+
+  .dithera-deck__shuffle:active,
+  .dithera-deck__shuffle.is-pressed {
+    transform: translateY(5px);
+    box-shadow: 0 0 0 var(--line);
+  }
+
+  .dithera-deck__shuffle-icon {
+    font-size: 16px;
+  }
+
+  .dithera-deck__shuffle-label {
+    font-size: 24px;
+  }
+
+  .dithera-deck__kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .dithera-deck {
+    --deck-stage-h: 72px;
+  }
+
+  .dithera-deck__edge {
+    font-size: 16px;
+  }
+}
+
+/* Shared swatch, recipe grid, catalog & studio tools */
+.dithera-swatch-row,
+.dithera-catalog-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dithera-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--line);
+  flex: 0 0 auto;
+}
+
+.dithera-recipe-grid,
+.dithera-contrast-grid,
+.dithera-layer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+.dithera-spec-label {
+  display: block;
+  font-size: 16px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  margin-bottom: 3px;
+}
+
+.dithera-recipe-actions,
+.dithera-tool-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dithera-engine-btn {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dithera-catalog-list {
+  display: grid;
+  gap: 6px;
+}
+
+.dithera-catalog-row {
+  display: grid;
+  grid-template-columns: 32px auto 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--line-soft);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dithera-catalog-row:hover,
+.dithera-catalog-row:focus-visible {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface-elevated));
+  color: var(--text);
+}
+
+.dithera-catalog-idx,
+.dithera-catalog-id {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.dithera-catalog-label {
+  font-weight: 600;
+}
+
+.dithera-canvas-stage {
+  position: relative;
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--line-soft);
+  background: var(--surface);
+  display: flex;
+  justify-content: center;
+  transition: border-color 0.12s ease;
+}
+
+.dithera-canvas-stage.is-dragover {
+  border-color: #2563eb;
+}
+
+.dithera-drop-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+.dithera-canvas-stage.is-dragover .dithera-drop-overlay {
+  opacity: 1;
+}
+
+.dithera-drop-plus {
+  color: #2563eb;
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.85), 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.dithera-canvas-stage canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  image-rendering: pixelated;
+  border: 1px solid var(--line);
+}
+
+.dithera-inline-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.dithera-code-block {
+  margin: 14px 0 0;
+  padding: 12px;
+  background: var(--code-bg);
+  border: 1px solid var(--line-soft);
+  color: var(--text);
+  overflow-x: auto;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.dithera-layer-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.12s ease;
+}
+
+.dithera-layer-row.is-locked,
+.dithera-layer-row:has(input[data-lock]:checked) {
+  border-color: #2563eb;
+}
+
+.dithera-layer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.dithera-layer-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.dithera-lock-badge {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 7px;
+  border: 1px solid #1d4ed8;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  flex: 0 0 auto;
+}
+
+.dithera-layer-row.is-locked .dithera-lock-badge,
+.dithera-layer-row:has(input[data-lock]:checked) .dithera-lock-badge {
+  display: inline-flex;
+}
+
+.dithera-layer-row select {
+  width: 100%;
+  padding: 5px 8px;
+}
+
+/* Prompt Markdown Download CTA + 1-over-2 Tools Layout */
+.dithera-tools-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dithera-prompt-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 20px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--line);
+  transition: background-color 0.12s ease, color 0.12s ease, transform 0.06s ease, box-shadow 0.06s ease;
+}
+
+.dithera-prompt-btn:hover,
+.dithera-prompt-btn:focus-visible {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  outline: none;
+}
+
+.dithera-prompt-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--line);
+}
+
+.dithera-prompt-btn__icon {
+  flex: 0 0 auto;
+}
+
+.dithera-tools-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 520px) {
+  .dithera-tools-pair {
+    grid-template-columns: 1fr;
+  }
+}

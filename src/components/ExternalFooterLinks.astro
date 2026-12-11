@@ -1,0 +1,18 @@
+---
+import { languageConfig, siteContent } from "../lib/site-content";
+import type { Lang } from "../lib/types";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const config = languageConfig(lang);
+const { links } = siteContent.site.footer;
+---
+
+<nav class="external-footer-links" aria-label="Footer links">
+  <a href={links.privacy_policy_url}>{config.footer_privacy_policy_label}</a>
+  <a href={links.contact_url}>{config.footer_contact_label}</a>
+  <a href={links.disclaimer_url}>{config.footer_disclaimer_label}</a>
+</nav>

@@ -1,0 +1,7 @@
+---
+import { siteContent } from "../lib/site-content";
+
+const asciiComment = `<!--\n${siteContent.site.ascii_art.trimEnd()}\n-->`;
+---
+
+<Fragment set:html={asciiComment} />

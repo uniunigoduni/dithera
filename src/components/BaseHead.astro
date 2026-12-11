@@ -1,0 +1,65 @@
+---
+import { canonicalUrl } from "../lib/paths";
+import { siteContent } from "../lib/site-content";
+import type { Lang } from "../lib/types";
+
+interface Props {
+  lang: Lang;
+  pageTitle: string;
+  metaDescription: string;
+  canonicalPath: string;
+  japanesePageUrl?: string;
+  englishPageUrl?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { lang, pageTitle, metaDescription, canonicalPath, japanesePageUrl, englishPageUrl, noindex = false, jsonLd } = Astro.props;
+const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const canonical = canonicalUrl(canonicalPath);
+const ogImage = canonicalUrl(`/images/${siteContent.site.og_image_file}`);
+const ogLocale = lang === "en" ? "en_US" : "ja_JP";
+---
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={metaDescription} />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+  {
+    !noindex && japanesePageUrl && englishPageUrl && (
+      <>
+        <link rel="alternate" hreflang="ja" href={canonicalUrl(japanesePageUrl)} />
+        <link rel="alternate" hreflang="en" href={canonicalUrl(englishPageUrl)} />
+        <link rel="alternate" hreflang="x-default" href={canonicalUrl(japanesePageUrl)} />
+      </>
+    )
+  }
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={siteContent.site.name} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={metaDescription} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content={ogLocale} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={metaDescription} />
+  <meta name="twitter:image" content={ogImage} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" data-dithera-favicon />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/tools.css" />
+  <link rel="stylesheet" href="/static/css/dithera-theme-core.css" />
+  <link rel="stylesheet" href="/static/css/dithera-theme-content.css" />
+  <link rel="stylesheet" href="/static/css/dithera-tools-fixes.css" />
+  <link rel="stylesheet" href="/static/css/dithera-bar.css" />
+  {jsonLdList.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))}
+</head>

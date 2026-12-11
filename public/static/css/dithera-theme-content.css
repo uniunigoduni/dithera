@@ -1,0 +1,188 @@
+/* DITHERA — Light/Dark theme-aware overrides for style.css content, articles, CPU hero & footer */
+
+/* Side TOC & Reading Meter */
+.article-side-toc,
+.article-read-meter {
+  background: color-mix(in srgb, var(--surface-elevated) 94%, transparent);
+  border-color: var(--line);
+  color: var(--text);
+  box-shadow: 0 8px 24px var(--shadow-color);
+}
+
+.article-side-toc a {
+  color: var(--muted);
+}
+
+.article-side-toc a:hover,
+.article-side-toc a[aria-current="true"] {
+  color: var(--accent);
+}
+
+/* Article body headings, code, tables, blockquotes */
+.article-body {
+  color: var(--text);
+}
+
+.article-body h2::before,
+.article-body h3::before,
+.article-body h6::before {
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.article-body a {
+  color: var(--accent);
+}
+
+.article-body code,
+.article-body pre {
+  background: var(--code-bg);
+  color: var(--text);
+  border-color: var(--line-soft);
+}
+
+.article-body blockquote {
+  background: var(--surface-tint);
+  border-left-color: var(--accent);
+  color: var(--text);
+}
+
+.article-body table,
+.specs-table {
+  border-color: var(--line-soft);
+}
+
+.article-body th,
+.specs-table th {
+  background: var(--surface-tint);
+  color: var(--text);
+  border-color: var(--line-soft);
+}
+
+.article-body td,
+.specs-table td {
+  border-color: var(--line-soft);
+  color: var(--text);
+}
+
+/* Article affiliate cards (non-fixed theme-aware variant) */
+.article-affiliate-card:not(.article-affiliate-card--fixed) {
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface-elevated));
+  border-color: var(--line-soft);
+  color: var(--text);
+}
+
+.article-affiliate-card__button:not(.article-affiliate-card__button--amazon):not(.article-affiliate-card__button--rakuten):not(.article-affiliate-card__button--yahoo):not(.article-affiliate-card__button--price-search) {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-elevated));
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.article-affiliate-card__button:not(.article-affiliate-card__button--amazon):not(.article-affiliate-card__button--rakuten):not(.article-affiliate-card__button--yahoo):not(.article-affiliate-card__button--price-search):hover,
+.article-affiliate-card__button:not(.article-affiliate-card__button--amazon):not(.article-affiliate-card__button--rakuten):not(.article-affiliate-card__button--yahoo):not(.article-affiliate-card__button--price-search):focus-visible {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* CPU detail hero & summary */
+.cpu-hero__visual {
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--cyan) 12%, transparent),
+      transparent 40%,
+      color-mix(in srgb, var(--amber) 10%, transparent)
+    ),
+    var(--surface-strong);
+  border-color: var(--line);
+}
+
+.cpu-hero__summary-item {
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 60%,
+      color-mix(in srgb, var(--cyan) 7%, transparent)
+    ),
+    var(--surface-elevated);
+  border-color: var(--line-soft);
+  color: var(--text);
+}
+
+/* Task evaluation sections & score bars */
+.task-section__icon {
+  background: var(--surface-strong);
+  border-color: var(--line-soft);
+  color: var(--accent);
+}
+
+.task-score-compare {
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--magenta) 7%, transparent),
+      transparent 28%,
+      color-mix(in srgb, var(--cyan) 7%, transparent)
+    ),
+    var(--surface-elevated);
+  border-color: var(--line-soft);
+}
+
+.task-score-compare__bar {
+  background: var(--surface-tint);
+  border-color: var(--line-soft);
+}
+
+.task-score-compare__bar > span {
+  background-image:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--cyan) 22%, transparent),
+      transparent 28%,
+      color-mix(in srgb, var(--amber) 18%, transparent)
+    ),
+    repeating-linear-gradient(90deg, var(--bar-color, var(--accent)) 0 11px, transparent 11px 15px);
+}
+
+/* Price search extras */
+.price-search-row-extra__action {
+  background: color-mix(in srgb, var(--accent) 11%, var(--surface-elevated));
+  border-color: var(--line-soft);
+  color: var(--accent);
+}
+
+.price-search-row-extra__action:hover,
+.price-search-row-extra__action:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* Footer */
+.terminal-footer {
+  background: var(--surface-strong);
+  border-top-color: var(--line);
+  color: var(--muted);
+}
+
+.terminal-footer a {
+  color: var(--text);
+}
+
+.terminal-footer a:hover {
+  color: var(--accent);
+}
+
+/* Forms & selection */
+input,
+select,
+textarea {
+  background-color: var(--input-bg);
+  color: var(--text);
+  border-color: var(--line-soft);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}

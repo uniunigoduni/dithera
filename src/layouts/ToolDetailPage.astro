@@ -1,0 +1,233 @@
+---
+import ArticleBreadcrumb from "../components/ArticleBreadcrumb.astro";
+import AsciiArtComment from "../components/AsciiArtComment.astro";
+import BaseHead from "../components/BaseHead.astro";
+import DitheraBar from "../components/DitheraBar.astro";
+import ExternalFooterLinks from "../components/ExternalFooterLinks.astro";
+import ScriptIncludes from "../components/ScriptIncludes.astro";
+import TerminalFooter from "../components/TerminalFooter.astro";
+import TerminalTitlebar from "../components/TerminalTitlebar.astro";
+import { DITHERA_TOOLS, type DitheraToolSpec } from "../lib/dithera/catalog";
+import {
+  ACCENT_POOLS,
+  BASE_PALETTES,
+  ENGINES,
+  FRAME_STYLES,
+  PATTERNS,
+  SURFACE_TEXTURES,
+  TITLEBAR_STYLES,
+} from "../lib/dithera/ingredients";
+import {
+  JA_ACCENT_LABELS,
+  JA_BASE_LABELS,
+  JA_ENGINE_LABELS,
+  JA_FRAME_LABELS,
+  JA_MODE_LABELS,
+  JA_PATTERN_LABELS,
+  JA_SURFACE_LABELS,
+  JA_TITLEBAR_LABELS,
+  JA_UI,
+} from "../lib/dithera/ja-lexicon";
+import { buildBreadcrumbJsonLd } from "../lib/json-ld";
+import { indexPath, toolPath, toolsIndexPath } from "../lib/paths";
+import { languageConfig, siteContent } from "../lib/site-content";
+import type { Lang } from "../lib/types";
+
+interface Props {
+  lang: Lang;
+  tool: DitheraToolSpec;
+}
+
+const { lang, tool } = Astro.props;
+const isJa = lang === "ja";
+const config = languageConfig(lang);
+const text = tool.text[lang];
+const pageTitle = `${text.shortTitle} | ${siteContent.site.name}`;
+const canonicalPath = toolPath(lang, tool.slug);
+const breadcrumbItems = [
+  { label: siteContent.site.name, href: indexPath(lang) },
+  { label: isJa ? JA_UI.tools : "tools", href: toolsIndexPath(lang) },
+  { label: isJa ? text.shortTitle : tool.slug },
+];
+const jsonLd = buildBreadcrumbJsonLd(breadcrumbItems, canonicalPath);
+---
+
+<!doctype html>
+<AsciiArtComment />
+<html lang={config.html_lang}>
+  <BaseHead
+    lang={lang}
+    pageTitle={pageTitle}
+    metaDescription={text.shortTitle}
+    canonicalPath={canonicalPath}
+    japanesePageUrl={toolPath("ja", tool.slug)}
+    englishPageUrl={toolPath("en", tool.slug)}
+    jsonLd={jsonLd}
+  />
+  <body>
+    <main class="terminal-shell">
+      <article class="terminal-window" data-dithera-tool={tool.slug} data-lang={lang}>
+        <TerminalTitlebar
+          lang={lang}
+          homeHref={indexPath(lang)}
+          japanesePageUrl={toolPath("ja", tool.slug)}
+          englishPageUrl={toolPath("en", tool.slug)}
+        />
+
+        <section class="terminal-panel top-panel">
+          <ArticleBreadcrumb items={breadcrumbItems} />
+          <DitheraBar />
+
+          <h1 class="top-ranking-heading" style="margin:0 0 12px;">
+            {text.shortTitle}{tool.slug !== "layer-mixer" && (<span class="tool-mini-tag" style="margin-left:8px;">{text.tagline}</span>)}
+          </h1>
+
+          {tool.slug === "image-dither" && (
+            <section class="tool-console" data-tool-image-dither>
+              <div class="dithera-tool-controls">
+                <label class="tool-button" style="cursor:pointer;">
+                  {isJa ? JA_UI.image : "IMAGE"}
+                  <input type="file" accept="image/*" data-img-input hidden />
+                </label>
+                <button type="button" class="tool-button" data-img-sample>{isJa ? JA_UI.sample : "SAMPLE"}</button>
+                <select data-img-engine aria-label={isJa ? JA_UI.engine : "Engine"}>
+                  {ENGINES.map((e) => (
+                    <option value={e.id}>{isJa ? (JA_ENGINE_LABELS[e.id] ?? e.label) : e.label}</option>
+                  ))}
+                </select>
+                <select data-img-palette-mode aria-label={isJa ? JA_UI.ink : "Palette"}>
+                  <option value="active">{isJa ? JA_UI.mix : "MIX"}</option>
+                  <option value="bw">{isJa ? JA_UI.oneBit : "1-BIT"}</option>
+                  <option value="duotone">{isJa ? JA_UI.duotone : "DUOTONE"}</option>
+                </select>
+                <label class="dithera-inline-field">
+                  <span>{isJa ? JA_UI.px : "PX"}</span>
+                  <input type="range" min="1" max="5" step="1" value="2" data-img-scale />
+                  <span data-img-scale-val>2px</span>
+                </label>
+                <button type="button" class="tool-button" data-img-download>{isJa ? JA_UI.png : "PNG"}</button>
+              </div>
+              <div class="dithera-canvas-stage" data-img-dropzone>
+                <canvas data-img-canvas width="640" height="400"></canvas>
+                <div class="dithera-drop-overlay" aria-hidden="true">
+                  <span class="dithera-drop-plus">+</span>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {tool.slug === "layer-mixer" && (
+            <section class="tool-console" data-tool-layer-mixer>
+              <div class="dithera-layer-grid">
+                <div class="tool-spec-tile dithera-layer-row">
+                  <label class="dithera-layer-head">
+                    <span class="dithera-layer-label"><input type="checkbox" data-lock="base" /> {isJa ? JA_UI.base : "BASE"}</span>
+                    <span class="dithera-lock-badge" aria-hidden="true">{isJa ? "固定" : "LOCK"}</span>
+                  </label>
+                  <select data-layer-select="base">
+                    {BASE_PALETTES.map((b) => (
+                      <option value={b.id}>{isJa ? `${JA_BASE_LABELS[b.id] ?? b.label}（${JA_MODE_LABELS[b.mode]}）` : `${b.label} (${b.mode})`}</option>
+                    ))}
+                  </select>
+                </div>
+                <div class="tool-spec-tile dithera-layer-row">
+                  <label class="dithera-layer-head">
+                    <span class="dithera-layer-label"><input type="checkbox" data-lock="accent" /> {isJa ? JA_UI.ink : "INK"}</span>
+                    <span class="dithera-lock-badge" aria-hidden="true">{isJa ? "固定" : "LOCK"}</span>
+                  </label>
+                  <select data-layer-select="accent">
+                    {ACCENT_POOLS.map((a) => (
+                      <option value={a.id}>{isJa ? `${JA_ACCENT_LABELS[a.id] ?? a.label}（${JA_MODE_LABELS[a.mode]}）` : `${a.label} (${a.mode})`}</option>
+                    ))}
+                  </select>
+                </div>
+                <div class="tool-spec-tile dithera-layer-row">
+                  <label class="dithera-layer-head">
+                    <span class="dithera-layer-label"><input type="checkbox" data-lock="engine" /> {isJa ? JA_UI.engine : "ENGINE"}</span>
+                    <span class="dithera-lock-badge" aria-hidden="true">{isJa ? "固定" : "LOCK"}</span>
+                  </label>
+                  <select data-layer-select="engine">
+                    {ENGINES.map((e) => (
+                      <option value={e.id}>{isJa ? (JA_ENGINE_LABELS[e.id] ?? e.label) : e.label}</option>
+                    ))}
+                  </select>
+                </div>
+                <div class="tool-spec-tile dithera-layer-row">
+                  <label class="dithera-layer-head">
+                    <span class="dithera-layer-label"><input type="checkbox" data-lock="pattern" /> {isJa ? JA_UI.pattern : "PATTERN"}</span>
+                    <span class="dithera-lock-badge" aria-hidden="true">{isJa ? "固定" : "LOCK"}</span>
+                  </label>
+                  <select data-layer-select="pattern">
+                    {PATTERNS.map((p) => (
+                      <option value={p.id}>{isJa ? (JA_PATTERN_LABELS[p.id] ?? p.label) : p.label}</option>
+                    ))}
+                  </select>
+                </div>
+                <div class="tool-spec-tile dithera-layer-row">
+                  <label class="dithera-layer-head">
+                    <span class="dithera-layer-label"><input type="checkbox" data-lock="surface" /> {isJa ? JA_UI.surface : "SURFACE"}</span>
+                    <span class="dithera-lock-badge" aria-hidden="true">{isJa ? "固定" : "LOCK"}</span>
+                  </label>
+                  <select data-layer-select="surface">
+                    {SURFACE_TEXTURES.map((s) => (
+                      <option value={s.id}>{isJa ? (JA_SURFACE_LABELS[s.id] ?? s.label) : s.label}</option>
+                    ))}
+                  </select>
+                </div>
+                <div class="tool-spec-tile dithera-layer-row">
+                  <label class="dithera-layer-head">
+                    <span class="dithera-layer-label"><input type="checkbox" data-lock="frame" /> {isJa ? JA_UI.frame : "FRAME"}</span>
+                    <span class="dithera-lock-badge" aria-hidden="true">{isJa ? "固定" : "LOCK"}</span>
+                  </label>
+                  <select data-layer-select="frame">
+                    {FRAME_STYLES.map((f) => (
+                      <option value={f.id}>{isJa ? (JA_FRAME_LABELS[f.id] ?? f.label) : f.label}</option>
+                    ))}
+                  </select>
+                </div>
+                <div class="tool-spec-tile dithera-layer-row">
+                  <label class="dithera-layer-head">
+                    <span class="dithera-layer-label"><input type="checkbox" data-lock="titlebar" /> {isJa ? JA_UI.bar : "BAR"}</span>
+                    <span class="dithera-lock-badge" aria-hidden="true">{isJa ? "固定" : "LOCK"}</span>
+                  </label>
+                  <select data-layer-select="titlebar">
+                    {TITLEBAR_STYLES.map((t) => (
+                      <option value={t.id}>{isJa ? (JA_TITLEBAR_LABELS[t.id] ?? t.label) : t.label}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div class="dithera-recipe-actions" style="margin-top:14px;">
+                <button type="button" class="tool-button" data-layer-apply>{isJa ? JA_UI.apply : "APPLY"}</button>
+                <button type="button" class="tool-button" data-layer-roll-unlocked>🎲 {isJa ? JA_UI.roll : "ROLL"}</button>
+              </div>
+            </section>
+          )}
+
+          <nav class="top-tools" aria-label={isJa ? JA_UI.tools : "TOOLS"}>
+            <div class="top-tools__head">
+              <h2 class="top-ranking-heading">{isJa ? JA_UI.tools : "TOOLS"}</h2>
+              <a class="top-tools__all" href={toolsIndexPath(lang)}>{isJa ? `${JA_UI.all} →` : "ALL →"}</a>
+            </div>
+            <div class="top-task-links__group">
+              {DITHERA_TOOLS.filter((t) => t.slug !== tool.slug).map((other) => (
+                <a class="top-task-link" href={toolPath(lang, other.slug)}>
+                  <span>{other.text[lang].shortTitle}</span>
+                  <span aria-hidden="true">&gt;</span>
+                </a>
+              ))}
+            </div>
+          </nav>
+        </section>
+
+        <TerminalFooter lang={lang} />
+      </article>
+      <ExternalFooterLinks lang={lang} />
+    </main>
+
+    <ScriptIncludes eagerRankingData={false} />
+    <script>
+      import "../scripts/dithera-tools";
+    </script>
+  </body>
+</html>

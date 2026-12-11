@@ -1,0 +1,197 @@
+/* DITHERA — Light/Dark theme-aware overrides for tools.css */
+
+.terminal-window[data-tool-tone="ok"] {
+  --tool-tone-border: color-mix(in srgb, var(--ok) 82%, transparent);
+}
+
+.terminal-window[data-tool-tone="cyan"] {
+  --tool-tone-border: color-mix(in srgb, var(--cyan) 82%, transparent);
+}
+
+/* Hub cards & tool panels */
+.tool-hub-card,
+.tool-scan-log,
+.tool-task-row,
+.tool-warning-item,
+.tool-compare-hero,
+.tool-candidate-card,
+.tool-flow-pill,
+.tool-chip,
+.tool-spec-tile,
+.tool-swap-row,
+.tool-compare-table,
+.tool-task-card,
+.tool-affiliate-chip--internal {
+  background: var(--surface-elevated);
+  border-color: var(--line-soft);
+  color: var(--text);
+}
+
+.tool-hub-card:hover,
+.tool-hub-card:focus-visible {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface-elevated));
+  border-color: var(--accent);
+}
+
+.tool-console {
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--accent) 8%, transparent),
+      transparent 48%,
+      color-mix(in srgb, var(--cyan) 7%, transparent)
+    ),
+    var(--surface-tint);
+  border-color: var(--line-soft);
+}
+
+/* Search inputs & autocomplete dropdown */
+.tool-input-wrap {
+  background: var(--input-bg);
+  border-color: var(--line-soft);
+}
+
+.tool-input-wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.tool-suggest {
+  background: var(--surface-elevated);
+  border-color: var(--line);
+  color: var(--text);
+  box-shadow: 0 12px 30px var(--shadow-color);
+}
+
+.tool-suggest__item {
+  color: var(--text);
+}
+
+.tool-suggest__item[aria-selected="true"],
+.tool-suggest__item:hover {
+  background: color-mix(in srgb, var(--accent) 15%, var(--surface-elevated));
+  color: var(--text);
+}
+
+.tool-suggest__mark {
+  background: color-mix(in srgb, var(--cyan) 24%, transparent);
+  color: var(--text);
+}
+
+.tool-suggest__item[aria-selected="true"] .tool-suggest__mark {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--text);
+}
+
+/* Buttons, swap controls & badges */
+.tool-swap-button,
+.tool-slot-badge {
+  background: color-mix(in srgb, var(--cyan) 12%, var(--surface-elevated));
+  border-color: color-mix(in srgb, var(--cyan) 50%, var(--line-soft));
+  color: var(--cyan);
+}
+
+.tool-slot-badge--b {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-elevated));
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line-soft));
+  color: var(--accent);
+}
+
+.tool-button,
+.tool-affiliate-link,
+.tool-affiliate-chip {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface-elevated));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line-soft));
+  color: var(--accent);
+}
+
+.tool-button:hover,
+.tool-button:focus-visible,
+.tool-affiliate-link:hover,
+.tool-affiliate-chip:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* Chips, mini tags & status borders */
+.tool-chip--ok,
+.tool-swap-row__badge--ok,
+.tool-gain-badge--up {
+  border-color: color-mix(in srgb, var(--ok) 68%, transparent);
+  color: var(--ok);
+}
+
+.tool-chip--accent,
+.tool-swap-row__badge--cyan,
+.tool-mini-tag {
+  border-color: color-mix(in srgb, var(--cyan) 62%, transparent);
+  color: var(--cyan);
+}
+
+.tool-mini-tag--b {
+  border-color: color-mix(in srgb, var(--accent) 62%, transparent);
+  color: var(--accent);
+}
+
+/* Compare table & bars */
+.tool-compare-bar__fill {
+  background-image:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--cyan) 24%, transparent),
+      transparent 28%,
+      color-mix(in srgb, var(--amber) 20%, transparent)
+    ),
+    repeating-linear-gradient(90deg, var(--bar-color, var(--accent)) 0 11px, transparent 11px 15px);
+}
+
+.tool-compare-table thead th {
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface-tint));
+  color: var(--text);
+}
+
+.tool-compare-table tbody th {
+  background: var(--surface-tint);
+  color: var(--text);
+}
+
+.tool-compare-table tbody tr.tool-compare-table__diff {
+  background: color-mix(in srgb, var(--cyan) 9%, var(--surface-elevated));
+}
+
+.tool-verdict-model--link,
+.tool-candidate-card__link {
+  border-bottom: 1px dotted color-mix(in srgb, var(--text) 45%, transparent);
+}
+
+/* Result panel */
+.tool-result {
+  background: var(--surface-elevated);
+  border-color: var(--line);
+}
+
+/* Prevent style/tools.css hover color: var(--bg) from washing out on light or dark */
+.tool-input-clear:hover,
+.tool-input-clear:focus-visible,
+.tool-preset-button:hover,
+.tool-preset-button:focus-visible,
+.tool-preset-button.is-active,
+.tool-related__link:hover,
+.tool-related__link:focus-visible,
+.tool-button:hover,
+.tool-button:focus-visible,
+.tool-button.is-copied {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.tool-swap-button:hover,
+.tool-swap-button:focus-visible,
+.tool-button--secondary:hover,
+.tool-button--secondary:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}

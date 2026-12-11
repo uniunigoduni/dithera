@@ -1,0 +1,137 @@
+---
+import ArticleBreadcrumb from "../components/ArticleBreadcrumb.astro";
+import BaseHead from "../components/BaseHead.astro";
+import AsciiArtComment from "../components/AsciiArtComment.astro";
+import TerminalTitlebar from "../components/TerminalTitlebar.astro";
+import DitheraBar from "../components/DitheraBar.astro";
+import TerminalFooter from "../components/TerminalFooter.astro";
+import ExternalFooterLinks from "../components/ExternalFooterLinks.astro";
+import ScriptIncludes from "../components/ScriptIncludes.astro";
+import { indexPath, toolPath, toolsIndexPath } from "../lib/paths";
+import { buildBreadcrumbJsonLd, buildWebsiteJsonLd } from "../lib/json-ld";
+import { languageConfig, siteContent } from "../lib/site-content";
+import { DITHERA_TOOLS } from "../lib/dithera/catalog";
+import { JA_UI } from "../lib/dithera/ja-lexicon";
+import type { Lang } from "../lib/types";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isJa = lang === "ja";
+const config = languageConfig(lang);
+const pageTitle = siteContent.site.name;
+const breadcrumbItems = [
+  { label: siteContent.site.name, href: indexPath(lang) },
+  { label: "index" },
+];
+const jsonLd = [
+  buildWebsiteJsonLd(lang, config.index_meta_description, indexPath(lang)),
+  buildBreadcrumbJsonLd(breadcrumbItems, indexPath(lang)),
+];
+---
+
+<!doctype html>
+<AsciiArtComment />
+<html lang={config.html_lang}>
+  <BaseHead
+    lang={lang}
+    pageTitle={pageTitle}
+    metaDescription={config.index_meta_description}
+    canonicalPath={indexPath(lang)}
+    japanesePageUrl={indexPath("ja")}
+    englishPageUrl={indexPath("en")}
+    jsonLd={jsonLd}
+  />
+  <body>
+    <main class="terminal-shell">
+      <article class="terminal-window">
+        <TerminalTitlebar
+          lang={lang}
+          homeHref={indexPath(lang)}
+          japanesePageUrl={indexPath("ja")}
+          englishPageUrl={indexPath("en")}
+        />
+
+        <section class="terminal-panel top-panel">
+          <ArticleBreadcrumb items={breadcrumbItems} />
+
+          <header class="top-heading">
+            <h1 class="sr-only">{pageTitle}</h1>
+            <pre class="terminal-footer__art top-heading__art" aria-label={`${siteContent.site.name} ASCII art`}>{siteContent.site.ascii_art}</pre>
+          </header>
+
+          <DitheraBar />
+
+          <section class="tool-console" aria-label={isJa ? JA_UI.layers : "LAYERS"}>
+            <div class="dithera-recipe-grid">
+              <div class="tool-spec-tile">
+                <span class="dithera-spec-label">{isJa ? JA_UI.base : "BASE"}</span>
+                <strong data-dithera-field="base">-</strong>
+              </div>
+              <div class="tool-spec-tile">
+                <span class="dithera-spec-label">{isJa ? JA_UI.ink : "INK"}</span>
+                <strong data-dithera-field="accent">-</strong>
+              </div>
+              <div class="tool-spec-tile">
+                <span class="dithera-spec-label">{isJa ? JA_UI.engine : "ENGINE"}</span>
+                <strong data-dithera-field="engine">-</strong>
+              </div>
+              <div class="tool-spec-tile">
+                <span class="dithera-spec-label">{isJa ? JA_UI.pattern : "PATTERN"}</span>
+                <strong data-dithera-field="pattern">-</strong>
+              </div>
+              <div class="tool-spec-tile">
+                <span class="dithera-spec-label">{isJa ? JA_UI.surface : "SURFACE"}</span>
+                <strong data-dithera-field="surface">-</strong>
+              </div>
+              <div class="tool-spec-tile">
+                <span class="dithera-spec-label">{isJa ? JA_UI.frame : "FRAME"}</span>
+                <strong><span data-dithera-field="frame">-</span> / <span data-dithera-field="titlebar">-</span></strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="top-tools" aria-label={isJa ? JA_UI.tools : "TOOLS"}>
+            <div class="top-tools__head">
+              <h2 class="top-ranking-heading">{isJa ? JA_UI.tools : "TOOLS"}</h2>
+              <a class="top-tools__all" href={toolsIndexPath(lang)}>{isJa ? `${JA_UI.all} ${DITHERA_TOOLS.length} →` : `ALL ${DITHERA_TOOLS.length} →`}</a>
+            </div>
+            <div class="dithera-tools-stack">
+              <button type="button" class="dithera-prompt-btn" data-dithera-action="download-prompt">
+                <svg class="dithera-prompt-btn__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+                <span>{isJa ? "プロンプト" : "PROMPT"}</span>
+              </button>
+              <div class="dithera-tools-pair">
+                {DITHERA_TOOLS.map((tool) => (
+                  <a class="top-task-link" href={toolPath(lang, tool.slug)}>
+                    <span>{tool.text[lang].shortTitle}</span>
+                    <span aria-hidden="true">&gt;</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section class="top-tools" aria-label={isJa ? JA_UI.favorites : "FAVORITES"} data-tool-favorites>
+            <div class="top-tools__head">
+              <h2 class="top-ranking-heading">{isJa ? JA_UI.favorites : "FAVORITES"} (<span data-fav-count>0</span>)</h2>
+              <button type="button" class="tool-button" data-fav-export>{isJa ? JA_UI.exportJson : "JSON"}</button>
+            </div>
+            <div class="tool-hub-grid" data-fav-list></div>
+            <p class="terminal-prompt" data-fav-empty hidden>{isJa ? JA_UI.empty : "EMPTY"}</p>
+          </section>
+        </section>
+
+        <TerminalFooter lang={lang} />
+      </article>
+      <ExternalFooterLinks lang={lang} />
+    </main>
+
+    <ScriptIncludes eagerRankingData={false} />
+    <script>
+      import "../scripts/dithera-tools";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+---
+import { siteContent } from "../lib/site-content";
+import type { Lang } from "../lib/types";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { footer, ascii_art: asciiArt, name: siteName } = siteContent.site;
+---
+
+<footer class="terminal-footer">
+  <div class="terminal-footer__main">
+    <pre class="terminal-footer__art" aria-label={`${siteName} ASCII art`}>{asciiArt}</pre>
+    <p class="terminal-footer__prompt">{footer.prompt}</p>
+  </div>
+</footer>

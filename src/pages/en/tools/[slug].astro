@@ -1,0 +1,15 @@
+---
+import ToolDetailPage from "../../../layouts/ToolDetailPage.astro";
+import { DITHERA_TOOLS } from "../../../lib/dithera/catalog";
+
+export function getStaticPaths() {
+  return DITHERA_TOOLS.map((tool) => ({
+    params: { slug: tool.slug },
+    props: { tool },
+  }));
+}
+
+const { tool } = Astro.props;
+---
+
+<ToolDetailPage lang="en" tool={tool} />

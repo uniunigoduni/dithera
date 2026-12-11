@@ -1,0 +1,69 @@
+---
+---
+<section class="dithera-deck" data-dithera-bar aria-label="Dithera surface mixer">
+  <div class="dithera-deck__stage">
+    <button
+      type="button"
+      class="dithera-deck__edge dithera-deck__edge--prev"
+      data-dithera-prev
+      aria-label="Previous mix"
+      title="Previous mix"
+    >◀</button>
+
+    <div class="dithera-deck__shuffle-well">
+      <button
+        type="button"
+        class="dithera-deck__shuffle"
+      data-dithera-shuffle
+      aria-label="Shuffle new mix (R)"
+      title="Shuffle (R)"
+    >
+      <span class="dithera-deck__shuffle-icon" aria-hidden="true">🎲</span>
+      <span class="dithera-deck__shuffle-label">SHUFFLE</span>
+        <kbd class="dithera-deck__kbd">R</kbd>
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="dithera-deck__edge dithera-deck__edge--next"
+      data-dithera-next
+      aria-label="Next mix"
+      title="Next mix"
+    >▶</button>
+  </div>
+
+  <div class="dithera-deck__footer">
+    <div class="dithera-deck__identity">
+      <div class="dithera-deck__title-row">
+        <span class="dithera-deck__name" data-dithera-name>DITHERA</span>
+        <span class="dithera-deck__mode" data-dithera-mode-badge></span>
+      </div>
+      <p class="dithera-deck__sub" data-dithera-subtitle>---</p>
+    </div>
+
+    <div class="dithera-deck__meta">
+      <div class="dithera-deck__swatches" data-dithera-swatches aria-hidden="true"></div>
+      <button
+        type="button"
+        class="dithera-deck__seed"
+        data-dithera-seed
+        title="Copy shareable seed link"
+      >------</button>
+      <button
+        type="button"
+        class="dithera-deck__btn dithera-deck__btn--fav"
+        data-dithera-fav
+        aria-pressed="false"
+        aria-label="Toggle favorite"
+        title="Save to favorites"
+      >☆</button>
+      <button
+        type="button"
+        class="dithera-deck__btn"
+        data-dithera-action="copy-css"
+        title="Copy CSS custom properties"
+      >CSS</button>
+    </div>
+  </div>
+</section>

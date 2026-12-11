@@ -1,0 +1,93 @@
+---
+import ArticleBreadcrumb from "../components/ArticleBreadcrumb.astro";
+import BaseHead from "../components/BaseHead.astro";
+import AsciiArtComment from "../components/AsciiArtComment.astro";
+import TerminalTitlebar from "../components/TerminalTitlebar.astro";
+import TerminalFooter from "../components/TerminalFooter.astro";
+import ExternalFooterLinks from "../components/ExternalFooterLinks.astro";
+import ScriptIncludes from "../components/ScriptIncludes.astro";
+import { indexPath } from "../lib/paths";
+import { siteContent } from "../lib/site-content";
+
+const pageTitle = `404 Not Found | ${siteContent.site.name}`;
+const metaDescription = "お探しのページは見つかりませんでした。 / The page you are looking for could not be found.";
+const breadcrumbItems = [
+  { label: siteContent.site.name, href: indexPath("ja") },
+  { label: "404_not_found" },
+];
+const notFoundArt = [
+  "      ,--,                      ,--, ",
+  "      ,--.'|    ,----..         ,--.'| ",
+  "   ,--,  | :   /   /   \\     ,--,  | : ",
+  ",---.'|  : '  /   .     : ,---.'|  : ' ",
+  ";   : |  | ; .   /   ;.  \\;   : |  | ; ",
+  "|   | : _' |.   ;   /  ` ;|   | : _' | ",
+  ":   : |.'  |;   |  ; \\ ; |:   : |.'  | ",
+  "|   ' '  ; :|   :  | ; | '|   ' '  ; : ",
+  "\\   \\  .'. |.   |  ' ' ' :\\   \\  .'. | ",
+  " `---`:  | ''   ;  \\; /  | `---`:  | ' ",
+  "      '  ; | \\   \\  ',  /       '  ; | ",
+  "      |  : ;  ;   :    /        |  : ; ",
+  "      '  ,/    \\   \\ .'         '  ,/  ",
+  "      '--'      `---`           '--'   ",
+].join("\n");
+---
+
+<!doctype html>
+<AsciiArtComment />
+<html lang="ja">
+  <BaseHead lang="ja" pageTitle={pageTitle} metaDescription={metaDescription} canonicalPath="/404.html" noindex />
+  <body>
+    <main class="terminal-shell">
+      <article class="terminal-window">
+        <TerminalTitlebar lang="ja" homeHref={indexPath("ja")} japanesePageUrl={indexPath("ja")} englishPageUrl={indexPath("en")} />
+
+        <section class="terminal-panel top-panel">
+          <ArticleBreadcrumb items={breadcrumbItems} />
+          <pre class="not-found__art" aria-hidden="true">{notFoundArt}</pre>
+
+          <section class="top-concept">
+            <p class="top-concept__catchcopy">NOT FOUND</p>
+            <p>お探しのページは見つかりませんでした。URLが変更されたか、ページが存在しない可能性があります。</p>
+            <p lang="en">The page you are looking for could not be found. It may have been moved or no longer exists.</p>
+          </section>
+
+          <nav class="not-found__links" aria-label="404 navigation">
+            <a class="top-task-link" href={indexPath("ja")}>
+              <span>トップページへ戻る</span>
+              <span aria-hidden="true">&gt;</span>
+            </a>
+            <a class="top-task-link" href={indexPath("en")} lang="en">
+              <span>English top page</span>
+              <span aria-hidden="true">&gt;</span>
+            </a>
+          </nav>
+        </section>
+
+        <TerminalFooter lang="ja" />
+      </article>
+
+      <ExternalFooterLinks lang="ja" />
+    </main>
+
+    <ScriptIncludes />
+  </body>
+</html>
+
+<style>
+  .not-found__art {
+    margin: 0;
+    color: var(--accent);
+    font: 400 clamp(0.72rem, 3vw, 1.15rem) / 1.05 "CPUMETA Hibiya Latin", "KH Dot Kodenmachou 16", monospace;
+    white-space: pre;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .not-found__links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--line-soft);
+    background: var(--bg);
+  }
+</style>

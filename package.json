@@ -1,0 +1,44 @@
+{
+  "name": "dithera",
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "7.4.12"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "^26.0.0",
+    "typescript": "^6.0.3"
+  },
+  "description": "DITHERA — An ephemeral dithering & surface texture studio with live Web Worker rendering, image dithering, layer mixing, and one-click AI prompt export.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uniunigoduni/dithera.git"
+  },
+  "keywords": [
+    "dithering",
+    "bayer",
+    "halftone",
+    "pixel-art",
+    "retro-ui",
+    "canvas",
+    "web-worker",
+    "astro"
+  ],
+  "author": "uniunigoduni",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/uniunigoduni/dithera/issues"
+  },
+  "homepage": "https://dithera.knctt.com"
+}

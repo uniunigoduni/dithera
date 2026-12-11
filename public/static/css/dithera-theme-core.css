@@ -1,0 +1,343 @@
+/* DITHERA — Light/Dark theme-aware overrides for style.css core layout */
+
+:root {
+  --surface-elevated: var(--surface-strong);
+  --surface-tint: var(--surface-strong);
+  --accent-contrast: #ffffff;
+  --input-bg: var(--surface);
+  --code-bg: var(--surface-strong);
+  --shadow-color: rgba(0, 0, 0, 0.28);
+  --dithera-surface-opacity: 0.94;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: none;
+  color: var(--text);
+}
+
+#silicon-field-canvas,
+.silicon-field {
+  display: none !important;
+}
+
+.terminal-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* Main window surface: eliminate dark-only rgba(0,0,0) and neon green top glow */
+.terminal-window {
+  background-color: color-mix(in srgb, var(--surface) calc(var(--dithera-surface-opacity, 0.94) * 100%), transparent);
+  border-color: var(--line);
+  color: var(--text);
+  box-shadow: 0 14px 36px var(--shadow-color);
+}
+
+.terminal-window::before {
+  display: none;
+  background: none;
+  opacity: 0;
+}
+
+/* Titlebar */
+.terminal-titlebar {
+  grid-template-columns: auto 1fr auto;
+  background: var(--surface-strong);
+  background-image: none;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+
+.terminal-logo {
+  color: var(--accent);
+  text-shadow: none;
+}
+
+.terminal-logo__text {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  text-shadow: none;
+}
+
+.terminal-titlebar__rule {
+  background-image:
+    repeating-linear-gradient(90deg, var(--accent), var(--accent) 2px, transparent 2px, transparent 10px),
+    repeating-linear-gradient(90deg, transparent 0 34px, var(--text) 34px 36px, transparent 36px 54px);
+  opacity: 0.72;
+}
+
+.terminal-titlebar__nav-link,
+.terminal-language__button {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line-soft);
+}
+
+.terminal-titlebar__nav-link:hover,
+.terminal-titlebar__nav-link:focus-visible,
+.terminal-language__button:hover,
+.terminal-language__button:focus-visible {
+  background: var(--surface-elevated);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.terminal-language__menu {
+  background: var(--surface-elevated);
+  border-color: var(--line);
+  color: var(--text);
+  box-shadow: 0 10px 26px var(--shadow-color);
+}
+
+.terminal-language__menu button {
+  color: var(--text);
+  background: transparent;
+}
+
+.terminal-language__menu button:hover,
+.terminal-language__menu button:focus-visible {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface-elevated));
+  color: var(--accent);
+}
+
+/* Tabs: replace dark-only SVG rails with clean CSS-variable tabs */
+.terminal-tabs {
+  background: var(--surface-strong);
+  border-bottom: 1px solid var(--line);
+  gap: 6px;
+  padding-top: 12px;
+  min-height: 50px;
+}
+
+.terminal-tabs::before,
+.terminal-tabs::after {
+  display: none !important;
+  background-image: none !important;
+}
+
+.terminal-tab {
+  margin-left: 0;
+  min-height: 36px;
+  padding: 7px 16px;
+  border: 1px solid var(--line-soft);
+  border-bottom: 0;
+  background: color-mix(in srgb, var(--surface) 60%, var(--surface-strong));
+  color: var(--muted);
+  text-shadow: none;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.terminal-tab:hover,
+.terminal-tab:focus-visible {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--accent);
+}
+
+.terminal-tab[aria-selected="true"] {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: -1px;
+  padding-bottom: 8px;
+}
+
+.terminal-tab[aria-selected="true"]::after {
+  right: 10px;
+  left: 10px;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* Top heading, ASCII art & concept panel */
+.top-heading__art,
+.terminal-footer__art {
+  color: var(--accent);
+  text-shadow: none;
+}
+
+.top-panel,
+.top-concept,
+.top-task-links {
+  border-color: var(--line-soft);
+}
+
+.top-task-link {
+  background: var(--surface-elevated);
+  border-color: var(--line-soft);
+  color: var(--text);
+}
+
+.top-task-link:hover,
+.top-task-link:focus-visible {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-elevated));
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Article list cards */
+.article-card__link:hover,
+.article-card__link:focus-visible {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface-elevated));
+  border-color: var(--accent);
+}
+
+/* Ranking toolbar & rows */
+.ranking-toolbar input,
+.ranking-toolbar select,
+.ranking-toolbar button {
+  background: var(--input-bg);
+  color: var(--text);
+  border-color: var(--line-soft);
+}
+
+.ranking-toolbar button:hover,
+.ranking-toolbar button:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ranking-row__score-bar {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+.ranking-row:hover .ranking-row__score-bar,
+.ranking-row:focus-within .ranking-row__score-bar {
+  background: color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+.ranking-row:hover,
+.ranking-row:focus-within {
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface-elevated));
+}
+
+/* Light-mode text crispness */
+html[data-dithera-mode="light"] * {
+  text-shadow: none !important;
+}
+
+#dithera-bg-canvas {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* Bulletproof hover / focus / selection contrast overrides */
+.ranking-row:hover,
+.ranking-row:focus-within {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface-elevated));
+  color: var(--text);
+}
+
+.ranking-row:hover a,
+.ranking-row:focus-within a,
+.ranking-row:hover .dithera-catalog-label,
+.ranking-row:focus-within .dithera-catalog-label {
+  color: var(--text);
+}
+
+.ranking-row:hover .dithera-catalog-idx,
+.ranking-row:focus-within .dithera-catalog-idx,
+.ranking-row:hover .dithera-catalog-id,
+.ranking-row:focus-within .dithera-catalog-id {
+  color: var(--muted);
+}
+
+.top-task-link:hover,
+.top-task-link:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.top-task-link:hover *,
+.top-task-link:focus-visible * {
+  color: var(--accent-contrast);
+}
+
+.dithera-deck__shuffle::selection,
+.dithera-deck__shuffle *::selection,
+.terminal-logo__text::selection,
+.top-task-link:hover::selection,
+.top-task-link:hover *::selection {
+  background: var(--accent-contrast);
+  color: var(--accent);
+}
+
+/* Pixel-perfect 16px grid for KH Dot Kodenmachou 16 */
+body,
+button,
+input,
+select,
+textarea,
+.terminal-logo__text,
+.terminal-language__button,
+.terminal-language__menu button,
+.article-breadcrumb,
+.article-breadcrumb a,
+.article-breadcrumb span,
+.top-ranking-heading,
+.top-tools__all,
+.top-task-link,
+.tool-spec-tile,
+.tool-spec-tile strong,
+.tool-button,
+.tool-mini-tag,
+.tool-chip,
+.tool-hub-card__title,
+.tool-hub-card__desc,
+.terminal-prompt,
+.terminal-footer__powered,
+.terminal-footer__prompt,
+.external-footer-links,
+.external-footer-links a {
+  font-family: "KH Dot Kodenmachou 16", "Yu Gothic", "Yu Gothic UI", Meiryo, sans-serif;
+  font-size: 16px;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+h1.top-ranking-heading {
+  font-size: 32px;
+  line-height: 1.25;
+}
+
+@media (max-width: 680px) {
+  h1.top-ranking-heading {
+    font-size: 16px;
+  }
+}
+
+/* Mobile header swipe-down to peek background */
+@media (max-width: 768px) {
+  .terminal-window {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .terminal-window.is-dragging {
+    transition: none;
+  }
+
+  .terminal-window.is-bg-peek {
+    transform: translateY(var(--dithera-peek-y, calc(100dvh - 260px)));
+  }
+
+  .terminal-titlebar__rule {
+    cursor: pointer;
+  }
+
+  .terminal-titlebar {
+    touch-action: none;
+    user-select: none;
+  }
+
+  html.dithera-bg-peek .external-footer-links {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+}

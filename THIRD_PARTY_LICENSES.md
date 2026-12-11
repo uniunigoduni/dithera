@@ -22,3 +22,10 @@ The font files in `public/static/fonts/` are distributed under the **SIL Open Fo
 ### hugo-theme-terminal
 - **Copyright**: Copyright (c) 2024 panr
 - **License**: MIT License — full text in [`public/static/vendor/hugo-theme-terminal-LICENSE.md`](./public/static/vendor/hugo-theme-terminal-LICENSE.md)
+
+## Algorithm & Glyph References (MIT License)
+
+### living-ascii
+- **Source**: https://github.com/yusen-dev/living-ascii
+- **License**: MIT License
+- **Usage**: 5×7 bitmap density ramp and equal-density directional stroke glyph design adapted for DITHERA's `living-ascii` dithering engine.

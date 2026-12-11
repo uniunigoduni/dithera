@@ -1,4 +1,12 @@
 import type { CanvasPattern, DitherEngine, DitheraMix } from "../lib/dithera/types";
+import {
+  LIVING_ASCII_ANGLE_BINS,
+  LIVING_ASCII_CELL_H,
+  LIVING_ASCII_CELL_W,
+  LIVING_ASCII_GLYPHS,
+  LIVING_ASCII_RAMP_COUNT,
+  LIVING_ASCII_WEIGHT_LEVELS,
+} from "../lib/dithera/living-ascii-glyphs";
 import type { MixOverrides } from "../lib/dithera/mixer";
 import {
   JA_BASE_LABELS,
@@ -110,6 +118,83 @@ function applyDitherToImageData(
         const d = (Math.abs(u) + Math.abs(v)) / 3.0;
         const qi = Math.max(0, Math.min(levels, Math.round((lum[i] + (d - 0.5) * 0.65) * levels)));
         write(i, pal[qi]);
+      }
+    }
+  } else if (engine === "living-ascii") {
+    // 2D Sobel structure tensor per 5x7 cell -> 32 equal-density directional stroke glyphs + 10 ramp glyphs
+    const cw = LIVING_ASCII_CELL_W;
+    const ch = LIVING_ASCII_CELL_H;
+    const cols = Math.ceil(w / cw);
+    const rows = Math.ceil(h / ch);
+    const bgCol = pal[0];
+
+    for (let cy = 0; cy < rows; cy++) {
+      const py0 = cy * ch;
+      const maxY = Math.min(ch, h - py0);
+      for (let cx = 0; cx < cols; cx++) {
+        const px0 = cx * cw;
+        const maxX = Math.min(cw, w - px0);
+
+        let sumLum = 0;
+        let jxx = 0;
+        let jyy = 0;
+        let jxy = 0;
+        let count = 0;
+
+        for (let ly = 0; ly < maxY; ly++) {
+          const y = py0 + ly;
+          const ym = y > 0 ? y - 1 : 0;
+          const yp = y + 1 < h ? y + 1 : h - 1;
+          for (let lx = 0; lx < maxX; lx++) {
+            const x = px0 + lx;
+            const xm = x > 0 ? x - 1 : 0;
+            const xp = x + 1 < w ? x + 1 : w - 1;
+            const l = lum[y * w + x];
+            sumLum += l;
+            count++;
+
+            const gx =
+              -lum[ym * w + xm] + lum[ym * w + xp]
+              - 2 * lum[y * w + xm] + 2 * lum[y * w + xp]
+              - lum[yp * w + xm] + lum[yp * w + xp];
+            const gy =
+              -lum[ym * w + xm] - 2 * lum[ym * w + x] - lum[ym * w + xp]
+              + lum[yp * w + xm] + 2 * lum[yp * w + x] + lum[yp * w + xp];
+            jxx += gx * gx;
+            jyy += gy * gy;
+            jxy += gx * gy;
+          }
+        }
+
+        const avgLum = count > 0 ? sumLum / count : 0;
+        const trace = jxx + jyy;
+        const diff = jxx - jyy;
+        const aniso = Math.hypot(diff, 2 * jxy);
+        const coherence = trace > 1e-4 ? aniso / trace : 0;
+
+        let glyphIdx: number;
+        if (coherence < 0.22 || trace < 0.06) {
+          glyphIdx = Math.min(LIVING_ASCII_RAMP_COUNT - 1, Math.floor(avgLum * LIVING_ASCII_RAMP_COUNT));
+        } else {
+          // Dominant tangent direction (perpendicular to gradient)
+          let theta = 0.5 * Math.atan2(2 * jxy, diff) + Math.PI / 2;
+          theta = ((theta % Math.PI) + Math.PI) % Math.PI;
+          const bin = Math.floor((theta / Math.PI) * LIVING_ASCII_ANGLE_BINS) % LIVING_ASCII_ANGLE_BINS;
+          const weight = Math.min(LIVING_ASCII_WEIGHT_LEVELS - 1, Math.floor(avgLum * LIVING_ASCII_WEIGHT_LEVELS));
+          glyphIdx = LIVING_ASCII_RAMP_COUNT + weight * LIVING_ASCII_ANGLE_BINS + bin;
+        }
+
+        const glyph = LIVING_ASCII_GLYPHS[glyphIdx];
+        const fgIdx = Math.max(1, Math.min(levels, Math.round(avgLum * levels)));
+        const fgCol = pal[fgIdx];
+
+        for (let ly = 0; ly < maxY; ly++) {
+          const rowBits = glyph[ly];
+          const rowBase = (py0 + ly) * w + px0;
+          for (let lx = 0; lx < maxX; lx++) {
+            write(rowBase + lx, (rowBits & (1 << (4 - lx))) ? fgCol : bgCol);
+          }
+        }
       }
     }
   } else if (engine === "halftone" || engine === "riso-duotone") {

@@ -71,6 +71,7 @@ export const ENGINE_NOTES: Record<DitherEngine, { ja: string; en: string }> = {
   'riso-duotone': { ja: JA_ENGINE_LABELS['riso-duotone'], en: 'Risograph' },
   'zine-grain': { ja: JA_ENGINE_LABELS['zine-grain'], en: 'Zine Grain' },
   'diamond-halftone': { ja: JA_ENGINE_LABELS['diamond-halftone'], en: 'Diamond' },
+  'living-ascii': { ja: JA_ENGINE_LABELS['living-ascii'], en: 'Living ASCII' },
 };
 
 export function getDitheraTool(slug: string): DitheraToolSpec | undefined {

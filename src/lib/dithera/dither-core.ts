@@ -1,4 +1,12 @@
 import type { CanvasPattern, DitherCanvasConfig } from './types';
+import {
+  LIVING_ASCII_ANGLE_BINS,
+  LIVING_ASCII_CELL_H,
+  LIVING_ASCII_CELL_W,
+  LIVING_ASCII_GLYPHS,
+  LIVING_ASCII_RAMP_COUNT,
+  LIVING_ASCII_WEIGHT_LEVELS,
+} from './living-ascii-glyphs';
 
 const BAYER4 = new Uint8Array([
   0, 8, 2, 10,
@@ -495,6 +503,63 @@ export function renderDitherToRgba(
         const wv = ((x - y) & 3) - 1.5;
         const diamond = (Math.abs(u) + Math.abs(wv)) * 0.3066667 + 0.04;
         u32[i] = field[i] > diamond ? inkPacked : bgPacked;
+      }
+    }
+    return;
+  }
+
+  if (engine === 'living-ascii') {
+    const bgPacked = packedPalette[0];
+    const accentPacked = packedPalette.length > 2 ? packedPalette[packedPalette.length - 1] : packedPalette[1];
+    const midPacked = packedPalette[1];
+    const cw = LIVING_ASCII_CELL_W;
+    const ch = LIVING_ASCII_CELL_H;
+    const cols = Math.ceil(w / cw);
+    const rows = Math.ceil(h / ch);
+    const swayPhase = timeSec * (0.45 + (config.speed || 0.3) * 0.9);
+
+    for (let cy = 0; cy < rows; cy++) {
+      const py0 = cy * ch;
+      const maxY = Math.min(ch, h - py0);
+      const my = Math.min(h - 1, py0 + (maxY >> 1));
+      const yUp = my > 1 ? my - 2 : 0;
+      const yDn = my + 2 < h ? my + 2 : h - 1;
+
+      for (let cx = 0; cx < cols; cx++) {
+        const px0 = cx * cw;
+        const maxX = Math.min(cw, w - px0);
+        const mx = Math.min(w - 1, px0 + (maxX >> 1));
+        const xLt = mx > 1 ? mx - 2 : 0;
+        const xRt = mx + 2 < w ? mx + 2 : w - 1;
+
+        const v = field[my * w + mx];
+        const gx = field[my * w + xRt] - field[my * w + xLt];
+        const gy = field[yDn * w + mx] - field[yUp * w + mx];
+        const mag = Math.hypot(gx, gy);
+
+        let glyphIdx: number;
+        if (mag < 0.018) {
+          glyphIdx = Math.min(LIVING_ASCII_RAMP_COUNT - 1, Math.floor(v * LIVING_ASCII_RAMP_COUNT));
+        } else {
+          // Tangent along flow contours + gentle organic sway wave
+          const sway = 0.22 * Math.sin(swayPhase + cx * 0.14 + cy * 0.09);
+          let theta = Math.atan2(gx, -gy) + sway;
+          theta = ((theta % Math.PI) + Math.PI) % Math.PI;
+          const bin = Math.floor((theta / Math.PI) * LIVING_ASCII_ANGLE_BINS) % LIVING_ASCII_ANGLE_BINS;
+          const weight = Math.min(LIVING_ASCII_WEIGHT_LEVELS - 1, Math.floor(v * LIVING_ASCII_WEIGHT_LEVELS));
+          glyphIdx = LIVING_ASCII_RAMP_COUNT + weight * LIVING_ASCII_ANGLE_BINS + bin;
+        }
+
+        const glyph = LIVING_ASCII_GLYPHS[glyphIdx];
+        const fgPacked = v > 0.62 ? accentPacked : midPacked;
+
+        for (let ly = 0; ly < maxY; ly++) {
+          const rowBits = glyph[ly];
+          const rowOff = (py0 + ly) * w + px0;
+          for (let lx = 0; lx < maxX; lx++) {
+            u32[rowOff + lx] = (rowBits & (1 << (4 - lx))) ? fgPacked : bgPacked;
+          }
+        }
       }
     }
     return;

@@ -223,6 +223,40 @@ function dither(field, w, h, palette, writePixel) {
     }
   }
 }`;
+    case 'living-ascii':
+      return `const LA_GLYPHS = [[0,0,0,0,0,0,0],[0,0,0,0,0,4,0],[0,0,4,0,0,4,0],[0,0,0,14,0,0,0],[0,0,4,14,4,0,0],[0,0,14,0,14,0,0],[0,0,6,9,9,6,0],[0,4,21,14,21,4,0],[0,10,31,10,31,10,0],[6,9,11,11,8,7,0],[0,0,0,28,0,0,0],[0,0,0,28,0,0,0],[0,0,4,8,16,0,0],[0,0,8,8,8,0,0],[0,0,8,8,8,0,0],[0,0,8,8,8,0,0],[0,0,16,8,4,0,0],[0,0,0,28,0,0,0],[0,0,0,30,0,0,0],[0,0,6,28,16,0,0],[0,0,12,28,24,0,0],[4,4,8,8,8,16,0],[8,8,8,8,8,8,0],[16,16,8,8,8,4,0],[0,0,24,28,12,0,0],[0,0,16,28,6,0,0],[0,0,28,30,28,0,0],[0,2,14,30,24,0,0],[0,4,14,28,24,16,0],[4,12,12,8,24,24,0],[0,8,28,28,28,8,0],[16,24,24,8,12,12,0],[0,16,24,28,14,4,0],[0,0,24,30,14,2,0],[0,0,30,30,30,0,0],[0,6,30,30,28,16,0],[0,12,30,30,28,24,0],[6,14,12,28,24,24,0],[0,28,28,28,28,28,0],[24,24,24,28,12,14,0],[0,24,28,30,30,12,0],[0,16,28,30,30,6,0]];
+function dither(field, w, h, palette, writePixel) {
+  const bg = palette[0], mid = palette[1], acc = palette[palette.length - 1] || mid;
+  const cw = 5, ch = 7, cols = Math.ceil(w / cw), rows = Math.ceil(h / ch);
+  for (let cy = 0; cy < rows; cy++) {
+    const py0 = cy * ch, maxY = Math.min(ch, h - py0);
+    const my = Math.min(h - 1, py0 + (maxY >> 1));
+    const yUp = Math.max(0, my - 2), yDn = Math.min(h - 1, my + 2);
+    for (let cx = 0; cx < cols; cx++) {
+      const px0 = cx * cw, maxX = Math.min(cw, w - px0);
+      const mx = Math.min(w - 1, px0 + (maxX >> 1));
+      const xLt = Math.max(0, mx - 2), xRt = Math.min(w - 1, mx + 2);
+      const v = field[my * w + mx];
+      const gx = field[my * w + xRt] - field[my * w + xLt];
+      const gy = field[yDn * w + mx] - field[yUp * w + mx];
+      const mag = Math.hypot(gx, gy);
+      let gi;
+      if (mag < 0.018) {
+        gi = Math.min(9, Math.floor(v * 10));
+      } else {
+        const theta = ((Math.atan2(gx, -gy) % Math.PI) + Math.PI) % Math.PI;
+        const bin = Math.floor((theta / Math.PI) * 8) & 7;
+        const weight = Math.min(3, Math.floor(v * 4));
+        gi = 10 + weight * 8 + bin;
+      }
+      const g = LA_GLYPHS[gi], fg = v > 0.62 ? acc : mid;
+      for (let ly = 0; ly < maxY; ly++) {
+        const bits = g[ly], base = (py0 + ly) * w + px0;
+        for (let lx = 0; lx < maxX; lx++) writePixel(base + lx, (bits & (1 << (4 - lx))) ? fg : bg);
+      }
+    }
+  }
+}`;
     default:
       return `function grainHash(x, y) {
   let n = (x * 374761393 + y * 668265263) ^ 0x5bf03635;

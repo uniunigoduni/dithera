@@ -984,6 +984,7 @@ export const ENGINES: { id: DitherEngine; label: string; minScale: number; maxSc
   { id: 'riso-duotone', label: 'Risograph', minScale: 1, maxScale: 2 },
   { id: 'zine-grain', label: 'Zine Grain', minScale: 1, maxScale: 2 },
   { id: 'diamond-halftone', label: 'Diamond', minScale: 1, maxScale: 2 },
+  { id: 'living-ascii', label: 'Living ASCII', minScale: 1, maxScale: 2 },
 ];
 
 export const PATTERNS: { id: CanvasPattern; label: string }[] = [

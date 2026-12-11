@@ -78,6 +78,7 @@ export const JA_ENGINE_LABELS: Record<DitherEngine, string> = {
   'riso-duotone': '二色孔版',
   'zine-grain': '荒粒',
   'diamond-halftone': '菱網点',
+  'living-ascii': '活字流し',
 };
 
 export const JA_PATTERN_LABELS: Record<CanvasPattern, string> = {

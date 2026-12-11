@@ -9,7 +9,8 @@ export type DitherEngine =
   | 'ordered-cross'
   | 'riso-duotone'
   | 'zine-grain'
-  | 'diamond-halftone';
+  | 'diamond-halftone'
+  | 'living-ascii';
 
 export type CanvasPattern =
   | 'waves'
